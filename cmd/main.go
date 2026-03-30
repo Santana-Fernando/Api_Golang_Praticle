@@ -39,7 +39,9 @@ func main() {
     handler := handler.NewUserHandler(usecase)
 
     r.GET("/users", handler.GetUsers)
-		r.POST("/users", handler.CreateUser)
+    r.POST("/users", handler.CreateUser)
+    r.PUT("/users", handler.UpdateUser)
+    r.DELETE("/users/:id", handler.DeleteUser)
 
     r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 

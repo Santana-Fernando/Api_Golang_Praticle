@@ -1,14 +1,14 @@
 package infrastructure
 
 import (
-    "gorm.io/driver/sqlserver"
+    "gorm.io/driver/postgres"
     "gorm.io/gorm"
 )
 
 func NewDB() (*gorm.DB, error) {
-    dsn := "sqlserver://sa:****@localhost:1433?database=GoApi"
+    dsn := "host=localhost user=postgres password=**** dbname=GoApi port=5432 sslmode=disable"
 
-    db, err := gorm.Open(sqlserver.Open(dsn), &gorm.Config{})
+    db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
     if err != nil {
         return nil, err
     }
